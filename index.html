@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Museos reales de los 21 países hispanohablantes, en español sencillo.">
+<style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Museos del mundo hispano</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andada+Pro:ital,wght@0,400..840;1,400..840&family=Archivo:wght@400..800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1330);--ink:light-dark(#141a3a,#eef0fb);--soft:light-dark(#4a5170,#b4bada);
+--card:light-dark(#ffffff,#1a2148);--line:light-dark(#c9cee3,#39427a);
+--anil:light-dark(#2140c8,#1a2f94);--cielo:light-dark(#3a5ae0,#2541b4);--sol:#ffd23f;--obra:light-dark(#fff,#dfe4f8);
+--arte:light-dark(#cf2b34,#a5222b);--arqueo:light-dark(#efa821,#d8951a);--hist:light-dark(#6d2a63,#5b2353);
+--cien:light-dark(#087b82,#07646a);--mono:light-dark(#f48bb0,#d9749a);--agri:light-dark(#47781b,#3b6417);
+--ui:Archivo,Verdana,sans-serif;--txt:"Andada Pro",Rockwell,Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 var(--txt);overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{text-wrap:balance;line-height:1.08}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px;box-shadow:0 0 0 3px #141a3a}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+button,select,input{font:600 16px/1.2 var(--ui);min-height:46px;border-radius:6px}
+
+/* Portada */
+.hero{background:var(--anil);color:#fff;overflow:clip;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,3.4vw,48px))}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:820;letter-spacing:-.01em}
+.hero .lead{margin-top:10px;font-size:19px;max-width:46ch;text-wrap:balance}
+form{margin-top:20px;display:flex;max-width:520px;background:#fff;border-radius:8px;padding:5px}
+form input{flex:1;border:0;background:none;color:#141a3a;padding:0 12px;font-weight:500;outline:0}
+form input:focus-visible{outline:0;box-shadow:none}
+form input::placeholder{color:#5a6180}
+form:focus-within{box-shadow:0 0 0 4px var(--sol)}
+form button{border:0;background:var(--sol);color:#141a3a;padding:0 18px;cursor:pointer;font-weight:750}
+.prueba{margin-top:14px;font:500 15px/1.5 var(--ui);display:flex;flex-wrap:wrap;gap:2px 14px;align-items:center}
+.prueba button{background:none;border:0;color:#fff;padding:0;min-height:44px;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.museo{position:relative;container-type:inline-size;padding-inline:3%}
+.disco{position:absolute;width:34%;aspect-ratio:1;border-radius:50%;background:var(--cielo);right:-6%;top:-3%}
+.techo{display:block;width:100%;position:relative}
+.cuerpo{position:relative;background:var(--obra);padding:10px 10px 0;margin-inline:2.5%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.sala{display:flex;flex-direction:column;text-decoration:none;color:#141a3a}
+.sala svg{display:block;width:100%;height:auto}
+.sala b{font:700 15px/1.2 var(--ui);padding:8px 4px 12px;flex:1}
+.sala:hover b{text-decoration:underline;text-underline-offset:3px}
+.sala svg .luz{opacity:.14;transition:opacity .2s}.sala:hover svg .luz{opacity:.3}
+.escalera i{display:block;height:11px;background:var(--obra);margin-inline:1.2%;box-shadow:inset 0 3px #b9c2e6}
+.escalera i+i{margin-inline:-.6%}
+.plaza{height:22px;background:light-dark(#142a8f,#101f66)}
+@container(min-width:540px){.cuerpo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}.hero h1{font-size:clamp(46px,4.9vw,66px)}}
+.buscando .museo,.buscando .plaza,.buscando .prueba{display:none}
+.buscando .in{grid-template-columns:minmax(0,1fr);gap:0;padding-bottom:26px}
+.buscando h1{font-size:30px}.buscando .lead{display:none}
+
+/* Filtros */
+.filtros{padding-block:22px 20px}
+.filtros .in{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
+.filtros label{font:600 15px/1.3 var(--ui);display:grid;gap:5px;flex:0 1 260px}
+select{border:2px solid var(--ink);background:var(--card);color:var(--ink);padding:0 10px;width:100%}
+.dos{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.dos button{border:0;border-radius:0;background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer;min-height:42px}
+.dos button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#cuenta{font:500 16px/1.4 var(--ui);color:var(--soft);flex:1 1 200px;padding-block:10px}
+.limpiar{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0 4px}
+
+/* Salas: cada tipo es una pared */
+.pared{background:var(--w);color:var(--t);padding-block:clamp(28px,3.6vw,48px) clamp(30px,4vw,54px);border-bottom:14px solid #0000003d;background-clip:border-box}
+.pared h2{font-size:clamp(27px,3.4vw,40px);font-weight:800}
+.pared .def{font-size:18px;margin-top:8px;max-width:60ch}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:16px;margin-top:24px}
+.carta{background:var(--card);color:var(--ink);text-decoration:none;padding:18px 18px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:5px 6px 0 #0000002e;transition:transform .15s}
+.carta:hover{transform:translate(-2px,-2px)}
+.carta h3{font-size:21px;font-weight:760}
+.carta:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.lugar{font:600 15px/1.35 var(--ui);color:var(--soft)}
+.carta ul{margin-top:10px;font-size:16px;line-height:1.4;display:grid;gap:6px}
+.carta li span{color:var(--soft)}
+.aviso{font:600 14px/1.35 var(--ui);margin-top:10px;background:var(--sol);color:#141a3a;padding:6px 9px;align-self:start}
+mark{background:var(--sol);color:#141a3a;padding:0 2px}
+.mas{display:inline-flex;align-items:center;min-height:48px;margin-top:22px;padding:0 20px;font:700 16px/1.2 var(--ui);background:var(--t);color:var(--w);text-decoration:none;border-radius:6px}
+.nada{padding-block:40px 70px;font-size:20px}
+
+/* Lista de obras */
+.tabla{overflow-x:auto;padding-bottom:40px}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}
+th{text-align:left;font:700 15px/1.2 var(--ui);border-bottom:3px solid var(--ink);padding:0 12px 6px 0}
+th button{background:none;border:0;color:inherit;padding:0;font-weight:700;font-size:15px;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+th[aria-sort=ascending] button{text-decoration:none}th[aria-sort=ascending] button::after{content:" ↓"}
+td{border-bottom:1px solid var(--line);padding:11px 12px 11px 0;vertical-align:top}
+td:first-child{font-weight:650;font-style:italic}
+
+/* Página de un museo */
+.cab{background:var(--w);color:var(--t);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:clamp(26px,4vw,50px)}
+.cab nav{display:flex;flex-wrap:wrap;gap:0 24px;font:600 16px/1.3 var(--ui)}
+.cab nav a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+.cab h1{font-size:clamp(32px,5vw,56px);font-weight:820;margin-top:clamp(14px,3vw,34px);max-width:20ch}
+.cab .donde{font:600 19px/1.4 var(--ui);margin-top:12px}
+.cab .desc{font-size:clamp(19px,2vw,23px);line-height:1.5;margin-top:18px;max-width:54ch}
+.cab .aviso{display:inline-block;font-size:16px;padding:9px 12px}
+.cuerpo2{padding-block:clamp(26px,3.6vw,48px) 60px}
+.cuerpo2 .in{display:grid;gap:38px}
+@media(min-width:900px){.cuerpo2 .in{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:56px}}
+.cuerpo2 h2{font-size:28px;font-weight:800}
+.obra{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;padding-block:22px;border-bottom:1px solid var(--line)}
+.obra svg{width:76px;height:76px;background:var(--w);color:var(--t);display:block}
+.obra h3{font-size:24px;font-weight:760;font-style:italic}
+.obra .dat{font:500 16px/1.45 var(--ui);color:var(--soft);margin-top:5px}.obra .dat b{color:var(--ink);font-weight:700}
+.obra p.fr{margin-top:8px;font-size:18px}
+.enlace{display:inline-flex;align-items:center;min-height:44px;font:650 16px/1.3 var(--ui);text-underline-offset:4px}
+aside{display:grid;gap:34px;align-content:start}
+aside dl{margin-top:12px;font-size:18px}
+aside dl div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding-block:8px;border-bottom:1px solid var(--line)}
+aside dt{font-weight:700}aside dd{color:var(--soft)}
+aside li{padding-block:8px;border-bottom:1px solid var(--line);font-size:18px}
+.sitio{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 18px;font:700 17px/1.25 var(--ui);background:var(--ink);color:var(--bg);text-decoration:none;border-radius:6px}
+.otros{background:var(--w);color:var(--t);padding-block:18px}
+.otros .in{display:flex;justify-content:space-between;gap:20px;font:650 17px/1.3 var(--ui)}
+.otros a{display:flex;align-items:center;min-height:48px;text-underline-offset:4px}.otros a:last-child{text-align:right}
+
+footer{background:light-dark(#141a3a,#080b20);color:#eef0fb;padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));font-size:16px}
+footer p{max-width:70ch}footer p+p{margin-top:8px;color:#b4bada}
+@media(max-width:600px){
+.stack thead tr{display:flex;gap:22px}.stack thead th:nth-child(n+3){display:none}.stack thead th{border:0;padding:0}
+.stack tbody tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}
+.stack td{border:0;padding:2px 0;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px}
+.stack td::before{content:attr(data-l);font:500 14px/1.6 var(--ui);color:var(--soft);font-style:normal}
+.obra{grid-template-columns:54px minmax(0,1fr);gap:14px}.obra svg{width:54px;height:54px}.obra h3{font-size:21px}
+.sala b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="app" lang="es">
+<div id="inicio">
+<header class="hero band" id="hero">
+<div class="in">
+<div>
+<h1>Museos del mundo hispano</h1>
+<p class="lead">Busca un museo, una obra, un autor o una ciudad.</p>
+<form id="f" role="search"><input id="q" type="search" aria-label="Buscar" placeholder="Por ejemplo: Goya" autocomplete="off" enterkeyhint="search"><button>Buscar</button></form>
+<div class="prueba" id="prueba"><span>Prueba:</span><button>Frida Kahlo</button><button>dinosaurio</button><button>oro</button><button>Lima</button></div>
+</div>
+<nav class="museo" aria-label="Seis tipos de museos">
+<span class="disco"></span>
+<svg class="techo" viewBox="0 0 600 96" aria-hidden="true"><path d="M300 4 594 78H6Z" fill="var(--obra)"/><path d="M300 4 594 78H300Z" fill="#141a3a" opacity=".1"/><path d="M300 22 508 72H92Z" fill="#2140c8" opacity=".13"/><rect x="2" y="76" width="596" height="20" fill="var(--obra)"/><rect x="2" y="90" width="596" height="6" fill="#141a3a" opacity=".16"/><text x="300" y="64" text-anchor="middle" font-family="Andada Pro,Rockwell,Georgia,serif" font-weight="800" font-size="27" letter-spacing="4" fill="#141a3a">MUSEO</text></svg>
+<div class="cuerpo" id="salas"></div>
+<div class="escalera"><i></i><i></i></div>
+</nav>
+</div>
+</header>
+<div class="plaza"></div>
+<section class="filtros band" id="lista" aria-label="Filtros"><div class="in">
+<label for="tipo">Tipo de museo<select id="tipo"></select></label>
+<label for="pais">País<select id="pais"></select></label>
+<div class="dos" role="group" aria-label="Ver"><button id="v-m" aria-pressed="true">Ver museos</button><button id="v-o" aria-pressed="false">Ver obras</button></div>
+<button class="limpiar" id="limpiar" hidden>Borrar filtros</button>
+<p id="cuenta" role="status"></p>
+</div></section>
+<div id="res"></div>
+</div>
+<article id="ficha" hidden></article>
+<footer class="band"><div class="in">
+<p>Todos los museos y las obras son reales. Los enlaces «Ver fotos» abren una búsqueda de imágenes.</p>
+<p>Información de diciembre de 2026. Los museos cambian sus salas: mira el sitio oficial antes de una visita.</p>
+</div></footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="per" viewBox="0 0 20 52"><circle cx="10" cy="6" r="5.2"/><path d="M3 15Q10 10 17 15L18 33H15L13.5 52H6.500L5 33H2Z"/></symbol>
+<pattern id="gr" width="9" height="8" patternUnits="userSpaceOnUse"><rect width="9" height="8" fill="#e8a90c"/><rect x=".8" y=".8" width="7.400" height="6.400" rx="2.600" fill="#ffd84f"/></pattern>
+</defs></svg>
+
+<script>
+// Cada museo: [id, nombre, ciudad, país, tipo, sitio oficial, desde, descripción, obras, palabras, aviso, también]
+// Cada obra: título | autor o cultura | año | clase | frase
+const DATOS = [
+// ---------- ARTE ----------
+['prado','Museo Nacional del Prado','Madrid','España','arte','https://www.museodelprado.es/','1819',
+'Es uno de los museos de arte más importantes del mundo. Aquí están los grandes pintores españoles: Velázquez, Goya y El Greco.',
+['Las meninas|Diego Velázquez|1656|p|Una princesa está en el centro con otras chicas y un perro. El pintor también está en el cuadro.',
+'El 3 de mayo en Madrid|Francisco de Goya|1814|p|Un hombre con camisa blanca levanta los brazos delante de los soldados.',
+'El quitasol|Francisco de Goya|1777|p|Una chica elegante está sentada. Un chico tiene una sombrilla verde.',
+'El caballero de la mano en el pecho|El Greco|hacia 1580|p|Un hombre serio lleva ropa negra y tiene la mano en el pecho.'],
+'el cuadro=painting|la sombrilla=parasol|el pecho=chest'],
+['reina-sofia','Museo Nacional Centro de Arte Reina Sofía','Madrid','España','arte','https://www.museoreinasofia.es/','1992',
+'Es un museo de arte moderno. Tiene obras del siglo XX y de hoy. El cuadro más famoso es el Guernica.',
+['Guernica|Pablo Picasso|1937|p|Es un cuadro enorme en blanco, negro y gris. Habla de la guerra.',
+'Muchacha en la ventana|Salvador Dalí|1925|p|La hermana del pintor mira el mar desde la ventana.',
+'La ventana abierta|Juan Gris|1921|p|Es un cuadro cubista. Las cosas tienen formas geométricas.',
+'Un mundo|Ángeles Santos|1929|p|El planeta tiene forma de cubo. La artista es muy joven cuando lo pinta.'],
+'la ventana=window|la guerra=war|enorme=huge'],
+['guggenheim-bilbao','Museo Guggenheim Bilbao','Bilbao','España','arte','https://www.guggenheim-bilbao.eus/','1997',
+'Es un museo de arte contemporáneo. El edificio es de metal y tiene formas curvas. El arquitecto es Frank Gehry.',
+['Puppy|Jeff Koons|1992|e|Es un perro gigante con miles de flores. Está en la entrada del museo.',
+'Mamá (Maman)|Louise Bourgeois|1999|e|Es una araña muy alta de metal. Lleva sus huevos debajo del cuerpo.',
+'La materia del tiempo|Richard Serra|1994–2005|e|Puedes caminar entre estas paredes curvas de acero.',
+'Tulipanes|Jeff Koons|1995–2004|e|Son flores muy grandes y brillantes de muchos colores.'],
+'la araña=spider|el acero=steel|brillante=shiny'],
+['arte-moderno-mexico','Museo de Arte Moderno','Ciudad de México','México','arte','https://mam.inba.gob.mx/','1964',
+'Está en el Bosque de Chapultepec. Tiene obras de artistas mexicanos del siglo XX, como Frida Kahlo y Diego Rivera.',
+['Las dos Fridas|Frida Kahlo|1939|p|Hay dos Fridas con las manos unidas. Una lleva un vestido europeo y la otra, un vestido mexicano.',
+'La vendedora de frutas|Olga Costa|1951|p|Una mujer vende muchas frutas de México.',
+'Retrato de Lupe Marín|Diego Rivera|1938|p|Lupe está sentada en una silla. Tiene las manos muy grandes.',
+'Mujer saliendo del psicoanalista|Remedios Varo|1960|p|Una mujer misteriosa sale por una puerta.'],
+'la vendedora=seller|el retrato=portrait|salir=to leave, to come out'],
+['malba','Museo de Arte Latinoamericano de Buenos Aires (MALBA)','Buenos Aires','Argentina','arte','https://malba.org.ar/','2001',
+'Este museo tiene arte de toda América Latina. Hay obras de México, Brasil, Argentina, Uruguay y otros países.',
+['Abaporu|Tarsila do Amaral|1928|p|Una persona tiene un pie enorme y una cabeza muy pequeña. Hay un cactus y un sol.',
+'Autorretrato con chango y loro|Frida Kahlo|1942|p|Frida está con dos animales: un mono y un loro.',
+'Manifestación|Antonio Berni|1934|p|Muchas personas están en la calle. Piden pan y trabajo.'],
+'el pie=foot|el chango=monkey (Mexico)|el loro=parrot'],
+['bellas-artes-buenos-aires','Museo Nacional de Bellas Artes','Buenos Aires','Argentina','arte','https://www.bellasartes.gob.ar/','1896',
+'Es el museo de arte más grande de Argentina. Tiene obras argentinas y europeas.',
+['La vuelta del malón|Ángel Della Valle|1892|p|Un grupo de hombres a caballo va muy rápido por la pampa.',
+'Sin pan y sin trabajo|Ernesto de la Cárcova|1894|p|Una familia no tiene comida. El padre mira por la ventana.',
+'Retrato de Manuelita Rosas|Prilidiano Pueyrredón|1851|p|Manuelita lleva un vestido rojo muy elegante.'],
+'el caballo=horse|el pan=bread|el vestido=dress'],
+['botero','Museo Botero','Bogotá','Colombia','arte','https://www.banrepcultural.org/bogota/museo-botero/','2000',
+'La entrada es gratis. Hay 123 obras de Fernando Botero, un artista colombiano. Sus personas y animales son grandes y redondos.',
+['Mona Lisa|Fernando Botero|1978|p|Es la Mona Lisa famosa, pero tiene una cara muy grande y redonda.',
+'Pareja bailando|Fernando Botero|1987|p|Un hombre y una mujer bailan juntos.',
+'Una familia|Fernando Botero|1989|p|Es el retrato de toda una familia.'],
+'redondo=round|la pareja=couple|bailar=to dance'],
+['mali','Museo de Arte de Lima (MALI)','Lima','Perú','arte','https://mali.pe/','1961',
+'Este museo tiene arte de Perú de más de 2.000 años: cerámica, telas, plata y pintura.',
+['Los funerales de Atahualpa|Luis Montero|1867|p|El emperador inca está muerto. El cuadro mide seis metros de largo.',
+'Las tres razas o La igualdad ante la ley|Francisco Laso|hacia 1859|p|Tres jóvenes juegan a las cartas.'],
+'el emperador=emperor|las cartas=playing cards|la ley=law'],
+['bellas-artes-chile','Museo Nacional de Bellas Artes','Santiago','Chile','arte','https://www.mnba.gob.cl/','1880',
+'Es un museo de arte muy antiguo de América Latina. Tiene pinturas y esculturas de artistas chilenos.',
+['La viajera|Camilo Mori|1928|p|Una mujer moderna viaja sola.',
+'El niño enfermo|Pedro Lira|1902|p|Un niño está enfermo y su familia lo cuida.',
+'La lectura|Cosme San Martín|1874|p|Una familia está en casa. Una persona lee.',
+'El huaso y la lavandera|Johann Mauritz Rugendas|hacia 1835|p|Un hombre a caballo habla con una mujer que lava la ropa.'],
+'la viajera=traveler|el huaso=Chilean cowboy|la lavandera=washerwoman'],
+['artes-visuales-uruguay','Museo Nacional de Artes Visuales','Montevideo','Uruguay','arte','https://mnav.gub.uy/','1911',
+'Está en el Parque Rodó. Tiene la colección más grande de arte de Uruguay.',
+['Recreo|Petrona Viera|1924|p|Unos niños juegan en la escuela.',
+'Un episodio de la fiebre amarilla en Buenos Aires|Juan Manuel Blanes|1871|p|Es una escena triste. Unos hombres llegan a la casa de una familia enferma.',
+'Retrato de Doña Carlota Ferreira|Juan Manuel Blanes|1883|p|Es el retrato de una mujer elegante.'],
+'el recreo=recess|jugar=to play|la fiebre=fever'],
+['arte-la-paz','Museo Nacional de Arte','La Paz','Bolivia','arte','','1964',
+'Está en un palacio antiguo del siglo XVIII. Tiene muchas pinturas religiosas de la época colonial.',
+['Ángel arcabucero «Asiel Timor Dei»|Autor desconocido|siglo XVII|p|Este ángel lleva ropa muy elegante y un arma antigua.',
+'Virgen del Cerro|Autor desconocido|1720|p|La Virgen y la montaña de Potosí son una sola figura. Hay otra versión en Potosí.',
+'Coronación de la Virgen|Gaspar Miguel de Berrío|siglo XVIII|p|Muchos ángeles y santos están con la Virgen.'],
+'el arma=weapon|el cerro=hill|el santo=saint'],
+['arte-nacional-caracas','Galería de Arte Nacional','Caracas','Venezuela','arte','','1976',
+'Este museo presenta la historia del arte de Venezuela, desde el pasado hasta hoy.',
+['Miranda en La Carraca|Arturo Michelena|1896|p|Francisco de Miranda está en la cárcel. Está en su cama y piensa.',
+'Congreso de Angostura|Tito Salas|siglo XX|p|Es un momento importante en la historia de Venezuela.',
+'Coqueta|Oswaldo Vigas|siglo XX|e|Es una escultura de bronce.'],
+'la cárcel=jail|pensar=to think|el bronce=bronze'],
+['barro','Museo del Barro','Asunción','Paraguay','arte','https://www.museodelbarro.org/','1979',
+'Aquí hay tres tipos de arte juntos: arte indígena, arte popular y arte moderno. «Barro» es la tierra con agua para hacer cerámica.',
+['Máscaras kamba ra’anga|Artesanos de Tobatí y Altos|siglos XIX–XX|o|La gente usa estas máscaras en las fiestas populares.',
+'Encaje ñandutí|Tejedoras paraguayas|siglo XVIII – hoy|r|Es una tela muy fina. En guaraní, su nombre significa «telaraña».',
+'San Andrés|Talleres de las misiones jesuíticas|siglo XVIII|e|Es una escultura de madera de 80 centímetros.'],
+'la máscara=mask|la madera=wood|la telaraña=spider web'],
+['bellapart','Museo Bellapart','Santo Domingo','República Dominicana','arte','','1999',
+'Es un museo privado de arte dominicano. Muchas obras son de los siglos XIX y XX.',
+['Merengue|Jaime Colson|1938|p|Un grupo de personas baila y toca música dominicana.',
+'Músico|Eligio Pichardo|1961|p|Es el retrato de una persona que hace música.',
+'Tres niños músicos|Paul Giudicelli|sin fecha|p|Tres niños hacen música juntos.'],
+'tocar=to play (an instrument)|juntos=together|el merengue=a Dominican dance'],
+['marte','Museo de Arte de El Salvador (MARTE)','San Salvador','El Salvador','arte','https://museomarte.org/','2003',
+'Es un museo moderno. Presenta la historia del arte de El Salvador.',
+['Trópico|Raúl Elas Reyes|1976–1985|p|El título habla de un lugar de mucho calor, como El Salvador.',
+'Rocas y arbustos|María Kahn|1998|p|El título habla de piedras y de plantas.',
+'Sin título|Antonio García Ponce|1993|p|Esta obra no tiene nombre. ¿Qué nombre le das tú?'],
+'la roca=rock|el arbusto=bush|el calor=heat'],
+['ponce','Museo de Arte de Ponce','Ponce','Puerto Rico','arte','https://museoarteponce.org/','1959',
+'Es un museo muy importante del Caribe. Tiene arte de Europa y de Puerto Rico.',
+['Junio ardiente (Flaming June)|Frederic Leighton|1895|p|Una mujer duerme. Lleva un vestido naranja muy brillante.',
+'El sueño del rey Arturo en Avalón|Edward Burne-Jones|1881–1898|p|El rey Arturo duerme. Muchas personas están con él.',
+'La viuda romana|Dante Gabriel Rossetti|1874|p|Una mujer toca música antigua.'],
+'dormir=to sleep|el rey=king|la viuda=widow',
+'El museo está en reconstrucción. En octubre de 2026 las obras no están en las salas.'],
+['bellas-artes-habana','Museo Nacional de Bellas Artes','La Habana','Cuba','arte','https://www.bellasartes.co.cu/','1913',
+'Es el museo de arte más importante de Cuba. Un edificio es solo para el arte cubano.',
+['Gitana tropical|Víctor Manuel García|1929|p|Es una mujer de ojos grandes. Muchas personas la llaman «la Gioconda americana».',
+'La silla|Wifredo Lam|1943|p|Hay una silla en medio de muchas plantas.',
+'Flores amarillas|Amelia Peláez|1964|p|Las flores tienen líneas negras y colores fuertes.'],
+'la silla=chair|la flor=flower|fuerte=strong'],
+['hispanic-society','Hispanic Society Museum & Library','Nueva York','Estados Unidos','arte','https://hispanicsociety.org/','1908',
+'Es un museo y una biblioteca en Nueva York. Tiene arte y libros de España, Portugal y América Latina.',
+['La duquesa de Alba|Francisco de Goya|1797|p|La duquesa lleva un vestido negro. Con el dedo señala el nombre «Goya» en el suelo.',
+'Visión de España|Joaquín Sorolla|1912–1919|p|Son 14 cuadros enormes con fiestas, trajes y paisajes de España.',
+'Retrato de niña|Diego Velázquez|hacia 1640|p|Una niña de pelo oscuro mira al pintor.'],
+'el dedo=finger|el suelo=ground|el traje=costume, outfit'],
+['arte-mexicano-chicago','National Museum of Mexican Art','Chicago','Estados Unidos','arte','https://nationalmuseumofmexicanart.org/','1987',
+'Su nombre en español es Museo Nacional de Arte Mexicano. Está en el barrio de Pilsen. La entrada es gratis.',
+['Quinceañera|Carmen Lomas Garza|2001|p|Una chica celebra sus quince años con su familia.',
+'Las posadas|Carmen Lomas Garza|2000|p|La gente celebra una tradición antes de la Navidad.',
+'Octubre|Patssi Valdez|1995|p|El título es un mes del año. ¿Qué colores tiene octubre para ti?'],
+'el barrio=neighborhood|la Navidad=Christmas|celebrar=to celebrate'],
+
+// ---------- ARQUEOLÓGICOS ----------
+['arqueologico-madrid','Museo Arqueológico Nacional','Madrid','España','arqueo','https://www.man.es/','1867',
+'Este museo cuenta la historia antigua de España: los iberos, los romanos, los visigodos y al-Ándalus.',
+['Dama de Elche|Cultura ibera|siglos V–IV a. C.|e|Es una mujer de piedra con joyas. Tiene dos «ruedas» grandes en la cabeza.',
+'Dama de Baza|Cultura ibera|siglo IV a. C.|e|Una mujer está sentada en un trono. Todavía tiene colores.',
+'Corona votiva de Recesvinto|Arte visigodo|siglo VII|j|Es una corona de oro con piedras y letras. Las letras dicen el nombre del rey.',
+'Bote de Zamora|Arte de al-Ándalus|964|o|Es una caja pequeña de marfil con plantas y animales.'],
+'la corona=crown|la rueda=wheel|el marfil=ivory'],
+['antropologia-mexico','Museo Nacional de Antropología','Ciudad de México','México','arqueo','https://www.mna.inah.gob.mx/','1964',
+'Es el museo más famoso de México. Hay salas de los mexicas, los mayas, los olmecas y otras culturas.',
+['Piedra del Sol|Cultura mexica|1250–1521|e|Es un círculo de piedra enorme. En el centro hay una cara.',
+'Coatlicue|Cultura mexica|1250–1521|e|Es la diosa de la tierra. Lleva una falda de serpientes.',
+'Máscara de Pakal|Cultura maya|siglo VII|j|Es la máscara verde de un rey de Palenque.',
+'Cabeza colosal|Cultura olmeca|Preclásico|e|Es una cabeza gigante de piedra.'],
+'la diosa=goddess|la falda=skirt|la serpiente=snake'],
+['templo-mayor','Museo del Templo Mayor','Ciudad de México','México','arqueo','https://www.templomayor.inah.gob.mx/','1987',
+'Está en el centro de la ciudad, al lado de un templo mexica. Aquí está el corazón de la antigua Tenochtitlan.',
+['Coyolxauhqui|Cultura mexica|siglo XV|e|Es una diosa en una piedra redonda. Unos trabajadores la encuentran en 1978.',
+'Tlaltecuhtli|Cultura mexica|hacia 1500|e|Es una piedra enorme. Representa la tierra y todavía tiene color.',
+'Mictlantecuhtli|Cultura mexica|siglo XV|c|Es el dios de los muertos. La figura es de barro.',
+'Guerrero águila|Cultura mexica|siglo XV|c|Es un hombre con ropa de águila.'],
+'el barro=clay|el águila=eagle|el guerrero=warrior'],
+['larco','Museo Larco','Lima','Perú','arqueo','https://www.museolarco.org/','1926',
+'Este museo está en una casa con jardines. Tiene miles de piezas de las culturas antiguas de Perú.',
+['Botellas retrato|Cultura mochica|siglos I–VIII|c|Cada botella tiene la cara de una persona.',
+'Adorno frontal de oro|Cultura mochica|siglos I–VIII|j|Una persona importante lleva esta joya en la cabeza.',
+'Manto del Dragón|Cultura paracas|hace unos 2.000 años|r|Es una tela muy antigua con muchas figuras.',
+'Tambor Chamán|Cultura nasca|siglos I–VII|c|Es un instrumento musical de cerámica.'],
+'la tela=cloth|la joya=jewel|el tambor=drum'],
+['sipan','Museo Tumbas Reales de Sipán','Lambayeque','Perú','arqueo','https://museos.cultura.pe/museos/museo-tumbas-reales-de-sip%C3%A1n','2002',
+'El museo tiene los tesoros del Señor de Sipán, un gobernante mochica. El edificio tiene forma de pirámide.',
+['Collar de maníes|Cultura mochica|siglo III|j|Cada parte del collar tiene forma de maní. Es de oro y plata.',
+'Orejeras de oro y turquesa|Cultura mochica|siglo III|j|Son joyas para las orejas. Tienen piedras azules.',
+'Protector coxal|Cultura mochica|siglo III|j|Es una pieza grande de oro. El Señor la lleva en la cintura.'],
+'el maní=peanut|el collar=necklace|la oreja=ear'],
+['oro-bogota','Museo del Oro','Bogotá','Colombia','arqueo','https://www.banrepcultural.org/bogota/museo-del-oro','1939',
+'Tiene unas 34.000 piezas de oro de los pueblos indígenas de Colombia. Es un museo único en el mundo.',
+['Balsa muisca|Cultura muisca|600–1600|j|Es una balsa pequeña de oro con personas. Habla de la leyenda de El Dorado.',
+'Poporo quimbaya|Cultura quimbaya|hace unos 2.000 años|j|Es un recipiente de oro para ceremonias. Es la primera pieza de la colección.'],
+'la balsa=raft|la leyenda=legend|el recipiente=container'],
+['precolombino-chile','Museo Chileno de Arte Precolombino','Santiago','Chile','arqueo','https://museo.precolombino.cl/','1981',
+'Está cerca de la Plaza de Armas. Tiene objetos de América de antes de 1492.',
+['Momias Chinchorro|Cultura chinchorro|6000–2000 a. C.|o|Son unas de las momias más antiguas del mundo.',
+'Quipu|Cultura inca|hacia 1500|o|Son cuerdas con nudos. Los incas las usan para guardar información.',
+'Chemamull|Pueblo mapuche|sin fecha|e|Es una figura grande de madera. Su nombre significa «persona de madera».'],
+'la cuerda=cord|el nudo=knot|la madera=wood'],
+['arqueologia-guatemala','Museo Nacional de Arqueología y Etnología','Ciudad de Guatemala','Guatemala','arqueo','','1931',
+'Es un museo muy importante para conocer la cultura maya. Tiene piezas de Tikal, Piedras Negras y otras ciudades.',
+['Trono 1 de Piedras Negras|Cultura maya|550–900|e|Es la silla de piedra de un rey maya. Tiene una máscara grande.',
+'Dinteles de Tikal|Cultura maya|siglo VIII|e|Son partes de una puerta. Son de madera y muestran a un rey.',
+'Estelas mayas|Cultura maya|250–900|e|Son piedras altas con reyes y escritura maya.'],
+'el trono=throne|la puerta=door|la escritura=writing'],
+['escultura-copan','Museo de Escultura de Copán','Copán Ruinas','Honduras','arqueo','','1996',
+'Está en el parque de las ruinas mayas de Copán. Dentro del museo hay un templo rojo enorme.',
+['Templo Rosalila (réplica)|Cultura maya|siglo VI|a|Es una copia de un templo maya. Tiene el mismo tamaño que el original.',
+'Altar Q|Cultura maya|siglo VIII|e|Es una piedra con 16 reyes de Copán.',
+'Estela A|Cultura maya|siglo VIII|e|Es el retrato de un rey en una piedra alta.'],
+'la réplica=copy|el tamaño=size|las ruinas=ruins'],
+['jade','Museo del Jade y de la Cultura Precolombina','San José','Costa Rica','arqueo','https://museodeljade.grupoins.com/','1977',
+'El jade es una piedra verde. Este museo tiene más de 2.000 piezas de jade de los pueblos antiguos de Costa Rica.',
+['Colgante con forma de hacha y ave|Pueblos antiguos de Costa Rica|300–700|j|Es una joya verde de 21 centímetros. En el museo la llaman «Milory».',
+'Colección de colgantes de jade|Pueblos antiguos de Costa Rica|época precolombina|j|Muchos tienen forma de animal o de persona.'],
+'el colgante=pendant|el hacha=axe|el ave=bird'],
+['casa-del-cordon','Centro Cultural Taíno Casa del Cordón','Santo Domingo','República Dominicana','arqueo','','2024',
+'Es un museo nuevo en una casa muy antigua de la Zona Colonial. Presenta la vida de los taínos, el pueblo indígena del Caribe.',
+['Cemí de madera|Cultura taína|época precolombina|e|Representa a un dios o a un espíritu taíno.',
+'Dúhos|Cultura taína|época precolombina|o|Son asientos de ceremonia para las personas importantes.',
+'Trigonolitos|Cultura taína|época precolombina|e|Son piedras con tres puntas.'],
+'el dios=god|el asiento=seat|la punta=point'],
+['muna-ecuador','Museo Nacional del Ecuador (MuNa)','Quito','Ecuador','arqueo','https://muna.culturaypatrimonio.gob.ec/','1969',
+'La entrada es gratis. Puedes ver la historia de Ecuador: objetos antiguos, arte colonial y arte moderno.',
+['Sol de Oro|Cultura La Tolita|época precolombina|j|Es una cara de oro con rayos, como el sol. Es un símbolo de Ecuador.',
+'Figurilla de Valdivia|Cultura Valdivia|hacia 3800 a. C.|c|Es una figura muy pequeña y muy antigua de cerámica.',
+'Procesión|Camilo Egas|1922|p|Un grupo de personas camina junto.'],
+'el rayo=ray|el símbolo=symbol|caminar=to walk'],
+['muna-salvador','Museo Nacional de Antropología Dr. David J. Guzmán (MUNA)','San Salvador','El Salvador','arqueo','','1883',
+'Este museo presenta los pueblos y la historia de El Salvador. Tiene piezas de Tazumal, Cihuatán y otros lugares.',
+['Disco del Jaguar|Cultura de Cotzumalguapa|300–900|e|Es la cara de un jaguar en una piedra redonda.',
+'Perrito con ruedas|Cihuatán|Posclásico|c|Es un perro pequeño de cerámica. ¡Tiene ruedas!',
+'Estela del Tazumal|Tazumal|Posclásico|e|Es una figura de piedra. Mide más de dos metros y medio.',
+'Xipe Tótec|Tazumal|Posclásico|c|Es la escultura de un dios. Es de cerámica.'],
+'la rueda=wheel|la cara=face|medir=to measure'],
+['huellas-acahualinca','Museo Sitio Huellas de Acahualinca','Managua','Nicaragua','arqueo','https://www.inc.gob.ni/museos/','1953',
+'Es un museo pequeño con un tesoro grande: las huellas de personas que viven aquí hace unos 2.000 años.',
+['Huellas de Acahualinca|Quince personas antiguas|hace unos 2.100 años|f|Quince personas caminan sobre el lodo de un volcán. Hoy vemos sus pies en la piedra.',
+'Huellas de animales|Naturaleza|hace unos 2.100 años|f|También hay huellas de pájaros, venados y mapaches.',
+'Cerámica antigua de Nicaragua|Pueblos antiguos de Nicaragua|época precolombina|c|Son ollas y otros objetos de barro.'],
+'la huella=footprint|el lodo=mud|el venado=deer'],
+
+// ---------- HISTÓRICOS ----------
+['chapultepec','Museo Nacional de Historia, Castillo de Chapultepec','Ciudad de México','México','hist','https://mnh.inah.gob.mx/','1944',
+'Este museo está en un castillo real, en un cerro. Cuenta la historia de México con murales, ropa y muebles.',
+['Retablo de la Independencia|Juan O’Gorman|1960–1961|u|Este mural cuenta la historia de la independencia de México.',
+'La fusión de dos culturas|Jorge González Camarena|1963|u|Un guerrero águila y un soldado español luchan.',
+'Biombo de la Conquista|Autor desconocido|siglo XVII|p|Es una pared que se dobla. Tiene dibujos de la historia de México.',
+'Carruaje de Maximiliano y Carlota|Autor desconocido|siglo XIX|o|Los emperadores viajan en este coche de caballos.'],
+'el castillo=castle|luchar=to fight|doblar=to fold'],
+['casa-del-florero','Museo de la Independencia – Casa del Florero','Bogotá','Colombia','hist','https://www.museoindependencia.gov.co/','1960',
+'En esta casa hay una tienda en 1810. Una discusión por un florero ayuda a empezar la independencia de Colombia.',
+['Florero de Llorente|Autor desconocido|antes de 1810|o|Solo queda la base del florero. Es un símbolo del 20 de julio de 1810.',
+'Cerradura de la tienda de Llorente|Autor desconocido|hacia 1810|o|Es de la puerta de la tienda de José González Llorente.',
+'Retrato de José Celestino Mutis|Autor desconocido|siglo XIX|p|Mutis es un científico. Estudia las plantas de Colombia.'],
+'el florero=vase|la tienda=shop|la cerradura=lock'],
+['naval-madrid','Museo Naval','Madrid','España','hist','https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaorgano/prefLang-es/01cienciamuseo--03colecciones--01piezasdestacadas','1843',
+'Este museo cuenta la historia de los barcos y de los viajes por el mar. Hay mapas, banderas y modelos de barcos.',
+['Carta universal de Juan de la Cosa|Juan de la Cosa|1500|d|Es un mapa muy antiguo. Es el primer mapa que muestra América.',
+'Modelo del navío Real Borbón|Pedro de Lima|1819|o|Es un barco pequeño con muchos detalles. El barco grande no existe.',
+'Compendio astronómico de Felipe II|Thobias Volckhmer|1596|m|Es una caja con instrumentos. Ayuda a los viajeros a encontrar el camino.'],
+'el barco=ship|la bandera=flag|el camino=way, path'],
+['antropologia-madrid','Museo Nacional de Antropología','Madrid','España','hist','https://www.cultura.gob.es/mnantropologia/','1875',
+'Presenta culturas de África, América, Asia y Oceanía. Tiene muchos objetos de Guinea Ecuatorial, un país de África donde la gente habla español.',
+['Olla fang|Pueblo fang, Guinea Ecuatorial|antes de 1948|c|Es un recipiente del pueblo fang. Llega al museo después de un viaje de 1948.',
+'Byeri|Pueblo fang, África central|sin fecha|e|Es una figura de madera. Cuida a los antepasados de la familia.',
+'Botella de calabaza|Guinea Ecuatorial|sin fecha|o|Es una botella natural, de una planta.',
+'El pescador de Sacag|Félix Resurrección Hidalgo|1875|p|Es el retrato de un pescador de Filipinas.'],
+'la olla=pot|el antepasado=ancestor|la calabaza=gourd','',['Guinea Ecuatorial']],
+['historico-chile','Museo Histórico Nacional','Santiago','Chile','hist','https://www.mhn.gob.cl/','1911',
+'Está en la Plaza de Armas. Cuenta la historia de Chile con cuadros, ropa y objetos.',
+['La fundación de Santiago|Pedro Lira|1888|p|Pedro de Valdivia está en un cerro con sus hombres. La ciudad empieza aquí.',
+'Anteojos de Salvador Allende|Autor desconocido|1973|o|Es una parte de los lentes del presidente Allende.'],
+'el cerro=hill|los anteojos=glasses|empezar=to begin',
+'Cerrado por obras desde agosto de 2026. Las obras duran unos tres años.'],
+['canal-panama','Museo del Canal Interoceánico de Panamá','Ciudad de Panamá','Panamá','hist','https://museodelcanal.com/','1997',
+'Está en el Casco Antiguo. Cuenta la historia del Canal, un camino de agua entre dos océanos.',
+['Bandera del 9 de enero de 1964|Estudiantes panameños|1964|o|Los estudiantes llevan esta bandera a la Zona del Canal. Ese día la bandera se rompe.',
+'Bandera del 31 de diciembre de 1999|Autor desconocido|1999|o|Ese día, el Canal es de Panamá por fin.',
+'Banderas de los Tratados Torrijos-Carter|Autor desconocido|1977|o|Tienen las firmas de las personas que preparan el acuerdo.'],
+'la bandera=flag|la firma=signature|el acuerdo=agreement'],
+['casa-de-moneda','Casa Nacional de Moneda','Potosí','Bolivia','hist','','1773',
+'Es un edificio colonial enorme. En el pasado, aquí la gente hace monedas con la plata del Cerro Rico.',
+['La Virgen del Cerro|Autor desconocido|siglo XVIII|p|La montaña de Potosí tiene la cara y las manos de la Virgen.',
+'El Mascarón|Eugenio Mulón|hacia 1850|e|Es una cara grande que sonríe. Es el símbolo del museo.',
+'Máquinas laminadoras|Autor desconocido|siglo XVIII|m|Cuatro mulas mueven estas máquinas para trabajar la plata.'],
+'la moneda=coin|la plata=silver|sonreír=to smile'],
+['ciudad-habana','Museo de la Ciudad, Palacio de los Capitanes Generales','La Habana','Cuba','hist','','1967',
+'Está en un palacio de la Plaza de Armas. Cuenta la historia de La Habana.',
+['La Giraldilla|Jerónimo Martín Pinzón|hacia 1632|e|Es una mujer pequeña de metal. Indica la dirección del viento. Es un símbolo de La Habana.',
+'Estatua de Cristóbal Colón|Autor desconocido|1862|e|Es una escultura blanca de mármol. Está en el patio.',
+'Carruajes de caballos|Autor desconocido|siglo XIX|o|La gente rica viaja en estos coches por la ciudad.'],
+'el viento=wind|el mármol=marble|el patio=courtyard'],
+['independencia-paraguay','Museo Casa de la Independencia','Asunción','Paraguay','hist','https://www.casadelaindependencia.org.py/','1965',
+'La casa es de 1772. En 1811, unos hombres salen de esta casa para pedir la independencia de Paraguay.',
+['Espada de Fulgencio Yegros|Autor desconocido|hacia 1811|o|Es la espada de un héroe de la independencia.',
+'Tintero del doctor Francia|Autor desconocido|siglo XIX|o|El doctor Francia firma documentos con la tinta de este objeto.',
+'Intimación al gobernador Velazco|Jaime Bestard|siglo XX|p|Es un cuadro sobre la independencia de Paraguay.'],
+'la espada=sword|la tinta=ink|el héroe=hero'],
+['casa-natal-bolivar','Casa Natal del Libertador Simón Bolívar','Caracas','Venezuela','hist','','1921',
+'Simón Bolívar nace en esta casa en 1783. Hoy es un museo con muebles y pinturas grandes de su vida.',
+['Boda de Bolívar|Tito Salas|1921|p|Simón Bolívar y María Teresa se casan.',
+'Batalla de Araure|Tito Salas|1927|p|Bolívar está en un caballo blanco.',
+'Mi delirio en el Chimborazo|Tito Salas|1929|p|Bolívar está en una montaña muy alta de Ecuador.'],
+'la boda=wedding|la batalla=battle|nacer=to be born'],
+['identidad-nacional','Museo para la Identidad Nacional','Tegucigalpa','Honduras','hist','','2006',
+'Este museo cuenta la historia de Honduras, desde los mayas hasta hoy.',
+['Copán Virtual|Museo para la Identidad Nacional|sin fecha|o|Es un viaje virtual a la ciudad maya de Copán.',
+'Incensario de la dinastía Yax K’uk’ Mo’|Cultura maya|época precolombina|c|Los mayas queman incienso en este objeto.',
+'Bustos de los próceres|Autor desconocido|sin fecha|e|Son las caras de los héroes de Honduras.'],
+'quemar=to burn|el prócer=national hero|el viaje=trip'],
+['nacional-costa-rica','Museo Nacional de Costa Rica','San José','Costa Rica','hist','https://www.museocostarica.go.cr/','1887',
+'El edificio es un antiguo cuartel del ejército. Costa Rica no tiene ejército desde 1948.',
+['Esferas de piedra|Pueblos del Diquís|época precolombina|e|Son bolas de piedra casi perfectas. Una pesa unas cinco toneladas.',
+'Metate de panel colgante|Pueblos antiguos de Costa Rica|hace 1.500–2.000 años|e|Es una mesa de piedra para ceremonias. Tiene un cocodrilo de dos cabezas.',
+'Mariposario|Naturaleza|hoy|n|Es un jardín con mariposas vivas.'],
+'el ejército=army|la mariposa=butterfly|pesar=to weigh'],
+
+// ---------- CIENCIAS Y TÉCNICAS ----------
+['muncyt','Museo Nacional de Ciencia y Tecnología (MUNCYT)','A Coruña','España','cien','https://www.muncyt.es/','2012',
+'Este museo tiene máquinas e inventos. Puedes ver una parte de un avión muy famoso.',
+['Boeing 747 de Iberia (cabina)|Boeing|siglo XX|m|En 1981, este avión lleva el Guernica de Picasso a España.',
+'Primer acelerador de partículas de España|Junta de Energía Nuclear|hacia 1957|m|Es una máquina para estudiar cosas muy, muy pequeñas.'],
+'el avión=airplane|la cabina=cockpit|el invento=invention'],
+['cosmocaixa','CosmoCaixa','Barcelona','España','cien','https://cosmocaixa.org/','2004',
+'Es un museo de ciencias muy interactivo. ¡Dentro hay una selva real!',
+['Bosque Inundado|CosmoCaixa|2004|n|Es una parte de la selva del Amazonas con agua, plantas y animales.',
+'El muro geológico|Naturaleza|sin fecha|n|Son siete rocas enormes. Cuentan la historia de la Tierra.',
+'Base Antártica|Base Antártica Juan Carlos I|siglo XX|o|Es un laboratorio original de la Antártida.'],
+'el bosque=forest|inundado=flooded|la roca=rock'],
+['ciencias-naturales-madrid','Museo Nacional de Ciencias Naturales','Madrid','España','cien','https://www.mncn.csic.es/','1771',
+'Es uno de los museos de ciencias más antiguos de Europa. Tiene animales, fósiles y minerales.',
+['Diplodocus carnegii (réplica)|Regalo de Andrew Carnegie|1913|f|Es el primer dinosaurio en un museo de España.',
+'Megaterio|Naturaleza|fósil|f|Es un animal gigante. Puede comer las hojas de los árboles altos.',
+'Abejarucos|José María Benedito|hace unos 100 años|n|Hay 37 pájaros de colores en esta escena.',
+'Calamar gigante|Naturaleza|2001|n|Es un animal del mar. Mide siete metros y medio.'],
+'la hoja=leaf|el pájaro=bird|el calamar=squid'],
+['universum','Universum, Museo de las Ciencias de la UNAM','Ciudad de México','México','cien','https://www.universum.unam.mx/','1992',
+'Está en la Universidad Nacional Autónoma de México. Aquí puedes tocar, jugar y hacer experimentos.',
+['Roca lunar|Misión de la NASA|siglo XX|n|Es una piedra real de la Luna. ¡Puedes tocar la piedra!',
+'El cerebro, nuestro puente con el mundo|Universum|exposición permanente|o|En esta sala aprendes cómo funciona el cerebro.',
+'Planetario José de la Herrán|Universum|exposición permanente|m|Aquí puedes ver las estrellas y los planetas.'],
+'la luna=moon|el cerebro=brain|la estrella=star'],
+['egidio-feruglio','Museo Paleontológico Egidio Feruglio','Trelew','Argentina','cien','https://mef.org.ar/','1990',
+'Está en la Patagonia, en el sur de Argentina. Es un museo de dinosaurios y de fósiles.',
+['Patagotitan mayorum|Científicos del museo|hace unos 100 millones de años|f|Es uno de los dinosaurios más grandes del mundo. Puedes caminar debajo de él.',
+'Fósiles de la Patagonia|Naturaleza|hace millones de años|f|Hay huesos reales de animales y plantas muy antiguos.'],
+'el hueso=bone|debajo de=under|el sur=south'],
+['biomuseo','Biomuseo','Ciudad de Panamá','Panamá','cien','https://biomuseo.org/','2014',
+'Este museo habla de la naturaleza de Panamá. Panamá conecta América del Norte y América del Sur.',
+['Edificio del Biomuseo|Frank Gehry|2014|a|El techo tiene muchas formas y muchos colores.',
+'El Gran Intercambio|Bruce Mau Design|2014|e|Es un grupo grande de esculturas de animales. Los animales pasan de un continente al otro.',
+'La Red Viviente|Bruce Mau Design|2019|e|Es una escultura de 15 metros. Es planta, animal e insecto al mismo tiempo.',
+'Océanos Divididos|Biomuseo|2019|n|Puedes comparar los peces del Pacífico y del Caribe.'],
+'el techo=roof|la red=web, network|el pez, los peces=fish'],
+['revolucion-industrial','Museo de la Revolución Industrial','Fray Bentos','Uruguay','cien','https://paisajefraybentos.com/','',
+'Es una fábrica antigua de carne: el Frigorífico Anglo. Hoy es Patrimonio de la Humanidad.',
+['Compresores de frío|Frigorífico Anglo|siglo XX|m|Estas máquinas enormes guardan la carne en frío.',
+'Motor diésel|Frigorífico Anglo|siglo XX|m|Puedes escuchar el ruido de este motor antiguo.',
+'Túneles de la fábrica|Frigorífico Anglo|siglo XX|a|Hay túneles debajo de los edificios.'],
+'la fábrica=factory|la carne=meat|el ruido=noise'],
+['parque-explora','Parque Explora','Medellín','Colombia','cien','https://www.parqueexplora.org/','2008',
+'Es un museo interactivo de ciencias. Tiene un acuario, un planetario y más de 300 experiencias.',
+['Acuario|Parque Explora|2008|n|Tiene 25 tanques con peces. Hay pirañas y anguilas eléctricas.',
+'Edificio del Parque Explora|Alejandro Echeverri|2008|a|El arquitecto es de Medellín. Los edificios son grandes cajas rojas.',
+'Vivario|Parque Explora|sin fecha|n|Es un lugar con animales vivos pequeños.'],
+'la piraña=piranha|la anguila=eel|vivo=alive'],
+['historia-natural-lima','Museo de Historia Natural de la UNMSM','Lima','Perú','cien','','1918',
+'Es el museo de la Universidad Nacional Mayor de San Marcos. Tiene animales, plantas y fósiles de Perú.',
+['Livyatan melvillei|Naturaleza|hace unos 12 millones de años|f|Es una ballena antigua con dientes enormes. El fósil es de Perú.',
+'Caballo fósil de Arequipa|Naturaleza|hace unos 10.000 años|f|Es un caballo completo de hace mucho tiempo.',
+'Cráneos de Smilodon|Naturaleza|hace unos 10.000 años|f|El Smilodon es un gato gigante con dientes muy largos.'],
+'la ballena=whale|el diente=tooth|el cráneo=skull'],
+
+// ---------- MONOGRÁFICOS ----------
+['frida-kahlo','Museo Frida Kahlo – La Casa Azul','Ciudad de México','México','mono','https://www.museofridakahlo.org.mx/','1958',
+'El tema es la vida de Frida Kahlo. Frida nace, vive y muere en esta casa azul de Coyoacán.',
+['Viva la vida|Frida Kahlo|1954|p|Son sandías rojas y verdes. Es el último cuadro de Frida.',
+'Retrato de mi padre|Frida Kahlo|hacia 1951|p|Es el papá de Frida, Guillermo Kahlo. Él es fotógrafo.',
+'El despertador|Diego Rivera|1914|p|Es un cuadro cubista de un reloj.',
+'Cama de Frida|Casa de Frida Kahlo|siglo XX|o|Frida pinta muchas veces en la cama porque está enferma.'],
+'la sandía=watermelon|la cama=bed|el reloj, el despertador=clock, alarm clock'],
+['picasso-barcelona','Museo Picasso','Barcelona','España','mono','https://museupicassobcn.cat/','1963',
+'El tema es Pablo Picasso. Hay muchas obras de cuando él es joven y vive en Barcelona.',
+['Las meninas (serie)|Pablo Picasso|1957|p|Picasso mira el cuadro de Velázquez y hace muchas versiones nuevas.',
+'Ciencia y caridad|Pablo Picasso|1897|p|Un médico y una monja cuidan a una mujer enferma. Picasso tiene solo 15 años.',
+'Arlequín|Pablo Picasso|1917|p|Es un personaje del teatro con ropa especial.'],
+'enfermo=sick|la monja=nun|el personaje=character'],
+['dali-figueres','Teatro-Museo Dalí','Figueres','España','mono','https://www.salvador-dali.org/','1974',
+'El tema es Salvador Dalí. Él mismo diseña este museo en su ciudad. ¡Hay huevos gigantes en el techo!',
+['Rostro de Mae West utilizado como apartamento|Salvador Dalí|1974|o|Es una sala. Los muebles forman la cara de una actriz.',
+'Taxi lluvioso|Salvador Dalí|sin fecha|o|Es un coche negro. ¡Llueve dentro del coche!',
+'La cesta de pan|Salvador Dalí|1945|p|Es un pan en una cesta. Parece una fotografía.',
+'Galatea de las esferas|Salvador Dalí|1952|p|La cara de Gala está hecha de muchas bolas.'],
+'el mueble=piece of furniture|llover=to rain|la cesta=basket'],
+['sorolla','Museo Sorolla','Madrid','España','mono','https://www.cultura.gob.es/msorolla/','1932',
+'El tema es Joaquín Sorolla, el pintor de la luz y del mar. El museo está en su casa.',
+['Paseo a orillas del mar|Joaquín Sorolla|1909|p|Dos mujeres con vestidos blancos caminan por la playa.',
+'La bata rosa|Joaquín Sorolla|1916|p|Una mujer lleva una bata rosa. Hay mucha luz del sol.',
+'Madre|Joaquín Sorolla|1895–1900|p|Una madre y su bebé están en una cama blanca.'],
+'la orilla=shore|la playa=beach|la bata=robe',
+'La casa del pintor está cerrada por obras. El edificio nuevo está abierto desde octubre de 2026.'],
+['dali-florida','The Dalí Museum','St. Petersburg, Florida','Estados Unidos','mono','https://thedali.org/','1982',
+'El tema es Salvador Dalí, pero este museo está en Florida. Tiene una colección muy grande de sus obras.',
+['El torero alucinógeno|Salvador Dalí|1968–1970|p|Hay una imagen dentro de otra. ¿Puedes ver la cara del torero?',
+'El descubrimiento de América por Cristóbal Colón|Salvador Dalí|1958–1959|p|Un Colón muy joven llega a la playa con una bandera.',
+'La desintegración de la persistencia de la memoria|Salvador Dalí|1952–1954|p|Los relojes son blandos y hay mucha agua.'],
+'el torero=bullfighter|el reloj=clock|blando=soft'],
+['ruben-dario','Casa Museo y Archivo Rubén Darío','León','Nicaragua','mono','https://www.inc.gob.ni/museos/','1964',
+'El tema es Rubén Darío, el poeta más famoso de Nicaragua. Él vive en esta casa cuando es niño.',
+['Primeros manuscritos|Rubén Darío|siglo XIX|d|Son los primeros poemas del poeta. Están escritos a mano.',
+'Traje de embajador|Rubén Darío (su ropa)|hacia 1908|r|El poeta lleva esta ropa elegante en España.',
+'Cama de Rubén Darío|Objeto personal|1916|o|El poeta muere en esta cama.'],
+'el poeta=poet|a mano=by hand|el embajador=ambassador'],
+['futbol-uruguay','Museo del Fútbol','Montevideo','Uruguay','mono','https://www.estadiocentenario.com.uy/','1975',
+'El tema es el fútbol. El museo está dentro del Estadio Centenario, el estadio del primer Mundial, en 1930.',
+['Camiseta de Pelé|Selección de Brasil|1958|r|Tiene la firma de Pelé.',
+'Camiseta de Diego Maradona|Selección de Argentina|años 80|r|Es la camiseta número 10.',
+'Trofeo de la Copa América de 1916|Autor desconocido|1916|o|Uruguay gana esta copa.',
+'Estatua de Alcides Ghiggia|Autor desconocido|sin fecha|e|Ghiggia hace un gol muy famoso contra Brasil en 1950.'],
+'la camiseta=jersey|ganar=to win|la copa=cup'],
+['ambar','Museo del Ámbar','Puerto Plata','República Dominicana','mono','https://museosrd.gob.do/museos/amber-museum-experience/','',
+'El tema es el ámbar. El ámbar viene de los árboles. Es amarillo o naranja y tiene millones de años.',
+['Lagartija en ámbar|Naturaleza|hace millones de años|f|Es un animal pequeño dentro del ámbar.',
+'Insectos en ámbar|Naturaleza|hace millones de años|f|Hay hormigas, mosquitos y otros insectos.',
+'Ámbar azul|Naturaleza|hace millones de años|n|Este ámbar es azul con una luz especial.'],
+'la lagartija=small lizard|la hormiga=ant|dentro de=inside'],
+['ixchel','Museo Ixchel del Traje Indígena','Ciudad de Guatemala','Guatemala','mono','https://museoixchel.org/','1973',
+'El tema es la ropa tradicional de los pueblos mayas de Guatemala. Ixchel es una diosa maya.',
+['Huipiles|Tejedoras mayas|siglos XIX–XX|r|Un huipil es una blusa. Cada pueblo tiene colores y dibujos diferentes.',
+'Acuarelas de trajes mayas|Carmen Pettersen|hacia 1970|p|La artista pinta a personas con la ropa de su pueblo.',
+'Pinturas de Comalapa|Andrés Curruchich|siglo XX|p|El artista pinta la vida y las fiestas de su pueblo.'],
+'la blusa=blouse|el pueblo=town, people|la tejedora=weaver'],
+['evita','Museo Evita','Buenos Aires','Argentina','mono','https://museoevita.org.ar/','2002',
+'El tema es Eva Perón, «Evita». Ella es actriz y después es la primera dama de Argentina.',
+['Vestido de la película «La pródiga»|Objeto personal|1945|r|Eva usa este vestido en una película.',
+'Capa de Christian Dior|Christian Dior|1947|r|Es un regalo de su viaje por Europa.',
+'Cocina del Hogar de Tránsito|Fundación Eva Perón|hacia 1948|o|Es la cocina original. Esta casa ayuda a mujeres y niños.'],
+'la película=movie|el regalo=gift|la primera dama=first lady'],
+['capilla-del-hombre','La Capilla del Hombre – Casa Museo Guayasamín','Quito','Ecuador','mono','','2002',
+'El tema es la obra de Oswaldo Guayasamín, un pintor de Ecuador. Él pinta el dolor y el amor de la gente de América Latina.',
+['El toro y el cóndor|Oswaldo Guayasamín|1998|p|Dos animales luchan. El cóndor es un símbolo de los Andes.',
+'La edad de la ira (serie)|Oswaldo Guayasamín|1961–1990|p|Las caras y las manos muestran el dolor de la guerra.',
+'La ternura (serie)|Oswaldo Guayasamín|siglo XX|p|El artista pinta el amor de las madres.'],
+'el dolor=pain|la ira=anger|la ternura=tenderness'],
+['clemente','The Clemente Museum','Pittsburgh','Estados Unidos','mono','https://clementemuseum.com/','2007',
+'El tema es Roberto Clemente, un jugador de béisbol de Puerto Rico. El museo está en una antigua estación de bomberos.',
+['Camiseta de San Juan|Objeto personal|1972|r|Es de un equipo de su isla, Puerto Rico.',
+'Contrato con los Piratas de Pittsburgh|Piratas de Pittsburgh|1956|d|Este papel dice que Clemente juega en Pittsburgh.',
+'Medalla Presidencial de los Ciudadanos|Gobierno de Estados Unidos|1973|o|Es un premio para Clemente. Él ayuda mucho a otras personas.'],
+'el equipo=team|el premio=award|el bombero=firefighter'],
+
+// ---------- AGRICULTURA ----------
+['olivo-baeza','Museo de la Cultura del Olivo','Baeza','España','agri','https://www.museodelaculturadelolivo.com/','',
+'Está en Jaén, una región con millones de olivos. Aquí aprendes cómo la gente hace el aceite de oliva.',
+['Molinos de piedra|Autor desconocido|sin fecha|m|Las piedras grandes rompen las aceitunas.',
+'Prensas de aceite|Autor desconocido|sin fecha|m|Las prensas sacan el aceite de las aceitunas.',
+'La Catedral del Aceite|Hacienda La Laguna|sin fecha|a|Es una bodega muy grande. Guarda el aceite.',
+'Jardín de olivos|Naturaleza|hoy|n|Hay olivos de muchos lugares del Mediterráneo.'],
+'el olivo=olive tree|la aceituna=olive|el aceite=oil'],
+['agricultura-chapingo','Museo Nacional de Agricultura','Texcoco','México','agri','https://museonacionaldeagricultura.chapingo.mx/','',
+'Está en la Universidad Autónoma Chapingo. Cuenta la historia del campo mexicano, del maíz a las máquinas de hoy.',
+['Maquetas de la historia de la agricultura|Artesanos mexicanos|sin fecha|o|Son escenas pequeñas. Muestran cómo trabaja la gente del campo.',
+'Herramientas del campo|Campesinos mexicanos|sin fecha|o|Hay muchas herramientas para trabajar la tierra.',
+'Canto a la tierra y a los que la trabajan y liberan|Diego Rivera|1926–1927|u|Los murales hablan de la tierra y de los campesinos.',
+'Sinfonía de la Madre Tierra|Juan Jorge Días|2008|u|Es un mosaico sobre la naturaleza y el maíz.'],
+'el campo=countryside, field|el campesino=farmer|la herramienta=tool'],
+['mucho-chocolate','MUCHO Mundo Chocolate Museo','Ciudad de México','México','agri','https://www.mucho.org.mx/','2012',
+'El chocolate viene del cacao, una planta de América. Este museo cuenta su historia.',
+['Molinillos|Artesanos mexicanos|sin fecha|o|Son de madera. La gente los usa para batir el chocolate caliente.',
+'Metate para cacao|Artesanos mexicanos|sin fecha|o|Es una piedra para moler el cacao.',
+'Cuarto de chocolate|MUCHO|sin fecha|a|Las paredes tienen 2.081 tabletas de chocolate.'],
+'batir=to whisk|moler=to grind|la pared=wall'],
+['cana-de-azucar','Museo de la Caña de Azúcar','El Cerrito, Valle del Cauca','Colombia','agri','https://www.museocanadeazucar.com/','',
+'Está en la Hacienda Piedechinche, cerca de Cali. El tema es la caña, la planta del azúcar.',
+['Trapiches|Autor desconocido|siglo XIX|m|Un trapiche es una máquina. Saca el jugo de la caña.',
+'Rueda de agua|Autor desconocido|siglo XIX|m|El agua mueve esta rueda grande.',
+'Casa de la Hacienda Piedechinche|Autor desconocido|siglo XVIII|a|Es una casa antigua con muebles del siglo XIX.'],
+'la caña=cane|el azúcar=sugar|el jugo=juice'],
+['buena-vista','Hacienda Buena Vista','Ponce','Puerto Rico','agri','https://www.paralanaturaleza.org/','1833',
+'Es una hacienda antigua de café y maíz. En el siglo XIX, muchas personas esclavizadas trabajan aquí. Hoy es un museo.',
+['Turbina hidráulica Barker|West Point Foundry|1853|m|El agua mueve esta máquina. Es la única turbina de este tipo que existe.',
+'Molino de maíz|Autor desconocido|siglo XIX|m|El molino hace harina con el maíz.',
+'Casona|Familia Vives|siglo XIX|a|Es la casa grande de la familia.'],
+'la harina=flour|el molino=mill|esclavizado=enslaved'],
+['cafe-azotea','Museo del Café, Centro Cultural La Azotea','Jocotenango','Guatemala','agri','','2000',
+'Está cerca de Antigua Guatemala, en una finca de café. Aquí aprendes cómo la planta se convierte en una taza de café.',
+['Despulpadora manual|Autor desconocido|sin fecha|m|Esta máquina separa el grano de café de la fruta.',
+'Molinos y cafeteras antiguas|Autores de varios países|sin fecha|m|Son máquinas para moler y preparar el café.',
+'Instrumentos de la Casa K’ojom|Pueblos mayas|sin fecha|o|Es una sala de música maya en el mismo centro.'],
+'el grano=bean|la finca=farm|la taza=cup'],
+['yerba-mate','Museo Histórico Juan Szychowski','Apóstoles, Misiones','Argentina','agri','https://yerbamanda.com.ar/nosotros/museohistorico/','',
+'El mate es una bebida muy popular en Argentina, Uruguay y Paraguay. Este museo cuenta la historia de una familia y su yerba mate.',
+['Torno de precisión|Juan Szychowski|1919|m|Juan hace esta máquina de metal con sus manos. Trabaja en ella tres años.',
+'Máquina de yerba mate|Juan Szychowski|siglo XX|m|La máquina muele las hojas y prepara los paquetes.',
+'Molino de arroz y maíz|Juan Szychowski|siglo XX|m|Otra máquina de Juan. Es para la comida del campo.'],
+'la bebida=drink|la hoja=leaf|el arroz=rice'],
+['azucar-caibarien','Museo de la Agroindustria Azucarera Marcelo Salado','Caibarién','Cuba','agri','','',
+'Es una antigua fábrica de azúcar. El azúcar es muy importante en la historia de Cuba.',
+['Locomotora Baldwin 1343|Baldwin Locomotive Works|1904|m|Este tren de vapor es de una fábrica de azúcar.',
+'Colección de locomotoras de vapor|Varias fábricas|siglos XIX–XX|m|Hay muchos trenes antiguos. Llevan la caña a la fábrica.',
+'Máquinas del central azucarero|Autor desconocido|siglo XX|m|La gente hace azúcar con estas máquinas originales.'],
+'el tren=train|el vapor=steam|la fábrica=factory'],
+];
+
+</script>
+<script>{
+const T={
+arte:{n:'Museos de arte',c:'De arte',t:'#fff',d:'Aquí hay pinturas, esculturas y otras obras de artistas.'},
+arqueo:{n:'Museos arqueológicos',c:'Arqueológicos',t:'#141a3a',d:'Aquí hay objetos muy antiguos de las culturas del pasado.'},
+hist:{n:'Museos históricos',c:'Históricos',t:'#fff',d:'Aquí aprendes la historia de un país, de una ciudad o de un pueblo.'},
+cien:{n:'Museos de las ciencias y de las técnicas',c:'De las ciencias y de las técnicas',t:'#fff',d:'Aquí hay máquinas, animales, fósiles y experimentos.'},
+mono:{n:'Museos monográficos',c:'Monográficos',t:'#141a3a',d:'Cada museo tiene un solo tema: una persona, un deporte o un material.'},
+agri:{n:'Museos de la agricultura y de los productos del suelo',c:'De la agricultura y de los productos del suelo',t:'#fff',d:'Aquí aprendes sobre el campo, las plantas y la comida.'}};
+const CL={p:'pintura',e:'escultura',c:'cerámica',j:'joya',f:'fósil',m:'máquina',d:'documento',r:'ropa y telas',n:'naturaleza',a:'edificio',u:'mural',o:'objeto'};
+const EN={'España':'spain','México':'mexico','Perú':'peru','Puerto Rico':'puerto rico','República Dominicana':'dominican republic','Estados Unidos':'united states usa eeuu','Guinea Ecuatorial':'equatorial guinea','Panamá':'panama','Brasil':'brazil'};
+const HISP=['Argentina','Bolivia','Chile','Colombia','Costa Rica','Cuba','Ecuador','El Salvador','España','Guatemala','Guinea Ecuatorial','Honduras','México','Nicaragua','Panamá','Paraguay','Perú','Puerto Rico','República Dominicana','Uruguay','Venezuela'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').toLowerCase();
+const M=DATOS.map(([id,n,c,p,t,s,y,d,o,w,av,tb])=>{
+ const ob=o.map(x=>{const[ti,au,an,k,fr]=x.split('|');return{ti,au,an,k,fr,h:' '+nor([ti,au,CL[k],fr].join(' '))}});
+ const paises=[p,...(tb||[])];
+ return{id,n,c,p,t,s,y,d,ob,w:w.split('|').map(x=>x.split('=')),av:av||'',paises,
+  h:' '+nor([n,c,paises.join(' '),paises.map(x=>EN[x]||'').join(' '),T[t].n,d].join(' '))+ob.map(x=>x.h).join('')}});
+const conAutor=a=>!/^(Autor desconocido|Naturaleza|Objeto personal)$/.test(a);
+const S={q:'',tipo:'',pais:'',vista:'m',orden:'ti'};
+document.documentElement.lang='es';
+
+// ---- Edificio ----
+const per=(x,y,h,c='#141a3a')=>`<use href="#per" x="${x}" y="${y}" width="${h*.385}" height="${h}" fill="${c}"/>`;
+const base=(t,s)=>`<svg viewBox="0 0 240 168" aria-hidden="true"><rect width="240" height="168" fill="var(--${t})"/><path class="luz" d="M70 0H170L214 140H26Z" fill="#fff"/><rect y="138" width="240" height="30" fill="#141a3a" opacity=".34"/><rect y="134" width="240" height="5" fill="#fff" opacity=".5"/>${s}</svg>`;
+const guit=(o)=>`<g ${o}><rect x="-4" y="-66" width="8" height="58" fill="#3b2016"/><rect x="-7" y="-80" width="14" height="17" rx="2" fill="#3b2016"/><path d="M0-22C16-22 21-8 14 3 26 12 26 40 0 40-26 40-26 12-14 3-21-8-16-22 0-22Z" fill="#c8641e"/><path d="M0-22C16-22 21-8 14 3 26 12 26 40 0 40Z" fill="#8e3f10" opacity=".55"/><circle cy="4" r="7.500" fill="#2a140b"/><rect x="-9" y="23" width="18" height="4" fill="#2a140b"/><path d="M-2-64V24M2-64V24" stroke="#fff" stroke-width=".8" opacity=".8"/></g>`;
+const DIB={
+arte:base('arte',`<rect x="37" y="25" width="118" height="82" fill="#141a3a" opacity=".3"/><rect x="32" y="19" width="118" height="82" fill="#ffd23f"/><path d="M32 101H150V19L142 27V93H40Z" fill="#c98a0a"/><rect x="40" y="27" width="102" height="66" fill="#9adcf5"/><circle cx="112" cy="48" r="10" fill="#fff6c9"/><path d="M40 76Q62 50 88 70T142 60V93H40Z" fill="#3d9a6a"/><path d="M40 84Q80 66 142 82V93H40Z" fill="#1e5f49"/><path d="M82 93Q92 82 84 76 96 82 98 93Z" fill="#ffe9a8"/><rect x="177" y="35" width="38" height="50" fill="#141a3a" opacity=".3"/><rect x="173" y="30" width="38" height="50" fill="#fff"/><rect x="178" y="35" width="28" height="40" fill="#2140c8"/><circle cx="192" cy="50" r="9" fill="#ffd23f"/><path d="M178 75 192 58 206 75Z" fill="#cf2b34"/>${per(96,100,54)}${per(62,112,40,'#fff')}`),
+arqueo:base('arqueo',`<path d="M4 134V120H18V106H32V92H44V80H64V92H76V106H88V120H98V134Z" fill="#b8690c"/><path d="M54 80H64V92H76V106H88V120H98V134H54Z" fill="#8d4c05" opacity=".6"/><circle cx="204" cy="48" r="20" fill="#fff2c4"/><circle cx="204" cy="48" r="13" fill="#e2b33a"/><path d="M198 45h3M207 45h3M199 53h10" stroke="#141a3a" stroke-width="2.500"/><rect x="100" y="112" width="64" height="44" fill="#fff"/><rect x="142" y="112" width="22" height="44" fill="#141a3a" opacity=".2"/><path d="M116 112Q96 86 108 62 116 50 114 36H150Q148 50 156 62 168 86 148 112Z" fill="#b3261e"/><path d="M134 36H150Q148 50 156 62 168 86 148 112H132Q154 82 134 36Z" fill="#6f120d" opacity=".55"/><path d="M104 84h7v-8h8v8h7v-8h8v8h7v-8h8v8h7v-8h5" fill="none" stroke="#fff2c4" stroke-width="3.500"/><path d="M108 63H156" stroke="#fff2c4" stroke-width="3"/><rect x="110" y="32" width="44" height="6" rx="3" fill="#d6483c"/>${per(180,104,50)}`),
+hist:base('hist',`<rect x="38" y="24" width="150" height="106" fill="#fff" opacity=".17"/><path d="M38 24H188V130H38Z" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M52 32 66 124" stroke="#fff" stroke-width="5" opacity=".22"/><rect x="32" y="128" width="162" height="26" fill="#ffd23f"/><rect x="150" y="128" width="44" height="26" fill="#c98a0a" opacity=".7"/><path d="M84 42V102M116 34V102M146 48V102" stroke="#e9c79a" stroke-width="3"/><path d="M70 48Q92 62 72 84L96 84Q104 62 96 48Z" fill="#fff"/><path d="M102 40Q126 58 104 86L130 86Q140 60 130 40Z" fill="#fff"/><path d="M136 54Q154 66 138 86L158 86Q164 68 158 54Z" fill="#e4e0f2"/><path d="M116 34V26L132 30Z" fill="#cf2b34"/><path d="M58 98 74 102H162L172 94Q168 120 150 122H82Q64 120 58 98Z" fill="#a65a22"/><path d="M62 110Q100 114 169 108 164 121 150 122H82Q68 121 62 110Z" fill="#6e3710"/><path d="M50 122q8-6 16 0t16 0 16 0 16 0 16 0 16 0 16 0 14 0v6H50Z" fill="#7fc4ea"/>${per(204,100,54,'#fff')}`),
+cien:base('cien',`<circle cx="34" cy="30" r="13" fill="#ffd23f"/><ellipse cx="34" cy="30" rx="23" ry="5" fill="none" stroke="#fff" stroke-width="2.500" transform="rotate(-18 34 30)"/><circle cx="82" cy="20" r="7" fill="#ff8f6b"/><path d="M34 0V17M82 0V13" stroke="#fff" stroke-width="1" opacity=".6"/><path d="M26 132H206V150H26Z" fill="#fff"/><path d="M160 132H206V150H160Z" fill="#141a3a" opacity=".2"/><g fill="none" stroke="#fff6dd" stroke-linecap="round" stroke-linejoin="round"><path d="M14 112Q48 112 76 92 104 70 136 82 162 92 178 62 186 44 200 38" stroke-width="6"/><path d="M92 84Q88 100 98 112M103 79Q99 100 110 114M114 78Q112 100 122 113M125 79Q125 98 133 109" stroke-width="3.200"/><path d="M82 90 78 110 84 131M96 84 100 108 94 131M136 84 134 108 140 131M144 88 150 108 146 131" stroke-width="5"/></g><path d="M194 36Q198 26 210 29L226 38Q227 43 220 43H204Q194 44 194 36Z" fill="#fff6dd"/><circle cx="206" cy="35" r="2.200" fill="#087b82"/>${per(48,116,42,'#141a3a')}`),
+mono:base('mono',`${guit('transform="translate(40 78) scale(.62)" opacity=".5"')}${guit('transform="translate(200 78) scale(.62)" opacity=".5"')}<rect x="88" y="122" width="64" height="32" fill="#fff"/><rect x="130" y="122" width="22" height="32" fill="#141a3a" opacity=".2"/>${guit('transform="translate(120 82) scale(.98)"')}${per(164,102,52)}`),
+agri:base('agri',`<path d="M104 134Q60 118 62 70 84 88 112 134Z" fill="#8cc63f"/><path d="M136 134Q180 118 178 66 156 88 128 134Z" fill="#5f9a24"/><path d="M120 12Q146 34 144 84 142 122 120 134 98 122 96 84 94 34 120 12Z" fill="url(#gr)"/><path d="M120 12Q146 34 144 84 142 122 120 134 136 80 120 12Z" fill="#a86a00" opacity=".35"/><path d="M120 138Q84 128 80 92 104 104 120 138 138 102 162 90 158 128 120 138Z" fill="#a9dc5c"/><path d="M120 138Q138 102 162 90 158 128 120 138Z" fill="#7bb535"/><path d="M12 126H58L52 152H18Z" fill="#c98a4a"/><path d="M36 126H58L52 152H36Z" fill="#8f5a22" opacity=".6"/><circle cx="22" cy="121" r="8" fill="#ff7a3d"/><circle cx="36" cy="118" r="9" fill="#ff9a4d"/><circle cx="49" cy="122" r="8" fill="#e85a24"/>${per(196,104,50,'#fff')}`)};
+$('salas').innerHTML=Object.keys(T).map(k=>`<a class="sala" href="#sala-${k}">${DIB[k]}<b>${T[k].c}</b></a>`).join('');
+
+// ---- Iconos de obras ----
+const I=s=>`<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">${s}</g></svg>`;
+const IC={p:I('<rect x="8" y="11" width="32" height="26"/><path d="M12 33 21 22 28 30 32 26 36 33"/><circle cx="31" cy="18" r="2"/>'),
+u:I('<path d="M5 9H43V33H5ZM5 39H43"/><path d="M12 33V23M20 33V17M28 33V25M36 33V15"/>'),
+e:I('<circle cx="24" cy="14" r="6"/><path d="M14 33Q15 23 24 23T34 33ZM11 40H37V34H11Z"/>'),
+c:I('<path d="M18 8H30M19 8Q20 15 15 20 9 30 18 40H30Q39 30 33 20 28 15 29 8M12 26H36"/>'),
+j:I('<path d="M10 10Q12 28 24 30 36 28 38 10"/><circle cx="24" cy="35" r="5"/><path d="M14 23l-2 3M34 23l2 3"/>'),
+f:I('<path d="M15 19 29 33M19 15 33 29"/><path d="M15 19Q8 21 8 15T14 10Q19 8 19 15M29 33Q27 40 33 40T38 34Q40 29 33 29"/>'),
+m:I('<circle cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="2.500"/><path d="M24 9V15M24 33V39M9 24H15M33 24H39M13.500 13.500 17.700 17.700M30.300 30.300 34.500 34.500M13.500 34.500 17.700 30.300M30.300 17.700 34.500 13.500"/>'),
+d:I('<path d="M13 8H29L36 15V40H13ZM29 8V15H36M19 22H30M19 28H30M19 34H26"/>'),
+r:I('<path d="M18 9 8 15 12 23 16 21V39H32V21L36 23 40 15 30 9Q24 15 18 9Z"/>'),
+n:I('<path d="M12 37Q8 14 38 10 38 38 16 35M10 41Q18 26 29 20"/>'),
+a:I('<path d="M8 19 24 9 40 19ZM10 39H38M14 19V39M24 19V39M34 19V39"/>'),
+o:I('<path d="M10 17 24 10 38 17V32L24 39 10 32ZM10 17 24 24 38 17M24 24V39"/>')};
+
+// ---- Buscar ----
+const toks=()=>nor(S.q).split(/[^a-z0-9ñ]+/).filter(x=>x&&!/^(de|del|la|el|los|las|y|en|un|una)$/.test(x));
+const pega=(h,ts)=>ts.every(t=>new RegExp('[^a-z0-9]'+t).test(h));
+const filtra=()=>{const ts=toks();return M.filter(m=>(!S.tipo||m.t===S.tipo)&&(!S.pais||m.paises.includes(S.pais))&&(!ts.length||pega(m.h,ts)))};
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`;
+const carta=(m,ts)=>{
+ const hit=ts.length?m.ob.filter(o=>pega(o.h,ts)):[];
+ const ver=[...hit,...m.ob.filter(o=>!hit.includes(o))].slice(0,3);
+ return `<a class="carta" href="#museo-${m.id}"><h3>${m.n}</h3><p class="lugar">${m.c}, ${m.p}</p><ul>${ver.map(o=>`<li>${hit.includes(o)?`<mark><i>${o.ti}</i></mark>`:`<i>${o.ti}</i>`}${conAutor(o.au)?`<br><span>${o.au}</span>`:''}</li>`).join('')}</ul>${m.av?`<p class="aviso">${/^Cerrado/.test(m.av)?'Cerrado por obras':/reconstrucción/.test(m.av)?'En reconstrucción':'Abierto en parte'}</p>`:''}</a>`};
+const pinta=()=>{
+ const ts=toks(),L=filtra(),libre=!ts.length&&!S.tipo&&!S.pais;
+ $('hero').classList.toggle('buscando',!!S.q.trim());document.querySelector('.plaza').hidden=!!S.q.trim();
+ $('limpiar').hidden=libre;$('tipo').value=S.tipo;$('pais').value=S.pais;
+ $('v-m').setAttribute('aria-pressed',S.vista==='m');$('v-o').setAttribute('aria-pressed',S.vista==='o');
+ if(S.vista==='o'){
+  let F=L.flatMap(m=>m.ob.map(o=>({o,m})));
+  if(ts.length){const g=F.filter(x=>pega(x.o.h,ts));if(g.length)F=g}
+  const k=S.orden;F.sort((a,b)=>(k==='au'?conAutor(b.o.au)-conAutor(a.o.au):0)||a.o[k].replace(/^[«¡¿]/,'').localeCompare(b.o[k].replace(/^[«¡¿]/,''),'es'));
+  $('cuenta').textContent=plural(F.length,'obra u objeto','obras y objetos');
+  const h=(c,t)=>`<th${k===c?' aria-sort="ascending"':''}><button data-o="${c}">${t}</button></th>`;
+  $('res').innerHTML=F.length?`<div class="band"><div class="in tabla"><table class="stack"><thead><tr>${h('ti','Título')}${h('au','Autor o cultura')}<th>Año</th><th>Tipo</th><th>Museo</th></tr></thead><tbody>${F.map(({o,m})=>`<tr><td data-l="Título"><span>${o.ti}</span></td><td data-l="Autor">${conAutor(o.au)?o.au:o.au==='Autor desconocido'?'desconocido':'—'}</td><td data-l="Año">${o.an}</td><td data-l="Tipo">${CL[o.k]}</td><td data-l="Museo"><a href="#museo-${m.id}">${m.n}, ${m.p}</a></td></tr>`).join('')}</tbody></table></div></div>`:nada();
+  return}
+ $('cuenta').textContent=L.length?plural(L.length,'museo','museos')+(S.pais?` · ${S.pais}`:''):'';
+ $('res').innerHTML=L.length?Object.keys(T).map(k=>{
+  const G=L.filter(m=>m.t===k);if(!G.length)return'';
+  const V=libre?G.slice(0,6):G;
+  return `<section class="pared band" style="--w:var(--${k});--t:${T[k].t}"><div class="in"><h2>${T[k].n}</h2><p class="def">${T[k].d}</p><div class="muro">${V.map(m=>carta(m,ts)).join('')}</div>${G.length>V.length?`<a class="mas" href="#sala-${k}">Ver los ${G.length} museos</a>`:''}</div></section>`}).join(''):nada()};
+const nada=()=>`<div class="band"><p class="in nada">No hay resultados${S.q.trim()?` para «${esc(S.q.trim())}»`:''}. Prueba con otra palabra.${S.tipo||S.pais?'<br><button class="limpiar" data-todo>Buscar en todos los museos</button>':''}</p></div>`;
+
+// ---- Página de un museo ----
+const foto=(o,m)=>'https://www.google.com/search?tbm=isch&safe=active&q='+encodeURIComponent([o.ti.replace(/[«»]/g,''),conAutor(o.au)?o.au:'',m.n].join(' '));
+const ficha=m=>{
+ const G=M.filter(x=>x.t===m.t),i=G.indexOf(m),a=G[(i-1+G.length)%G.length],b=G[(i+1)%G.length],t=T[m.t];
+ const au=m.ob.find(o=>conAutor(o.au)&&/^[peu]$/.test(o.k))||m.ob.find(o=>conAutor(o.au));
+ $('ficha').style.cssText=`--w:var(--${m.t});--t:${t.t}`;
+ $('ficha').innerHTML=`<header class="cab band"><div class="in"><nav><a href="#todos" data-inicio>← Todos los museos</a><a href="#sala-${m.t}">${t.n}</a></nav>
+<h1>${m.n}</h1><p class="donde">${m.c}, ${m.p}${m.y?` · desde ${m.y}`:''}</p><p class="desc">${m.d}</p>${m.av?`<p class="aviso">${m.av}</p>`:''}</div></header>
+<div class="cuerpo2 band"><div class="in"><section><h2>¿Qué hay en este museo?</h2>${m.ob.map(o=>`<div class="obra">${IC[o.k]}<div><h3>${o.ti}</h3><p class="dat">${conAutor(o.au)?`<b>${o.au}</b><br>`:o.au==='Autor desconocido'?'Autor desconocido<br>':''}${CL[o.k][0].toUpperCase()+CL[o.k].slice(1)} · ${o.an}</p><p class="fr">${o.fr}</p><a class="enlace" href="${esc(foto(o,m))}" target="_blank" rel="noopener">Ver fotos</a></div></div>`).join('')}</section>
+<aside><a class="sitio" href="${esc(m.s||'https://www.google.com/search?safe=active&q='+encodeURIComponent(m.n+' '+m.c+' '+m.p))}" target="_blank" rel="noopener">${m.s?'Ir al sitio oficial':'Buscar este museo en internet'}</a>
+<section><h2>Palabras útiles</h2><dl>${m.w.map(([e,n])=>`<div><dt>${e}</dt><dd lang="en">${n}</dd></div>`).join('')}</dl></section>
+<section><h2>Para hablar</h2><ul style="margin-top:12px"><li>El museo está en ____.</li><li>Es un museo ____.</li>${au?`<li>El autor de <i>${au.ti}</i> es ____.</li>`:''}<li>Mi obra favorita es ____ porque ____.</li></ul></section></aside></div></div>
+<nav class="otros band" aria-label="Otros museos"><div class="in"><a href="#museo-${a.id}">← ${a.n}</a><a href="#museo-${b.id}">${b.n} →</a></div></nav>`;
+ $('inicio').hidden=true;$('ficha').hidden=false;scrollTo(0,0)};
+
+// ---- Navegar ----
+let yHome=0,dentro=false,todo=false;
+const lee=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return''}};
+let aqui=lee();
+const conUrl=location.protocol!=='about:';
+const guarda=(m,h)=>{try{conUrl?history[m]({h},'','#'+h):history[m]({h},'')}catch(e){}};
+const suelta=()=>{if(aqui&&aqui!=='todos'){aqui='todos';guarda('replaceState','todos')}};
+const ruta=()=>{
+ const h=aqui,m=h.startsWith('museo-')&&M.find(x=>x.id===h.slice(6));
+ if(m){dentro=true;return ficha(m)}
+ $('ficha').hidden=true;$('inicio').hidden=false;
+ if(h.startsWith('sala-')&&T[h.slice(5)]){const k=h.slice(5),mismo=S.tipo===k&&dentro;if(!mismo){S.tipo=k;S.q='';$('q').value='';S.vista='m';S.pais=''}pinta();if(mismo)scrollTo(0,yHome);else $('lista').scrollIntoView();}
+ else{if(todo){S.q='';$('q').value='';S.tipo='';S.pais=''}if(!h&&S.tipo&&!dentro)S.tipo='';pinta();scrollTo(0,dentro&&!todo?yHome:0)}
+ dentro=todo=false};
+addEventListener('popstate',e=>{aqui=e.state&&e.state.h!=null?e.state.h:lee();ruta()});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();aqui=a.getAttribute('href').slice(1);guarda('pushState',aqui);ruta()});
+addEventListener('scroll',()=>{if(!$('inicio').hidden)yHome=scrollY},{passive:true});
+document.addEventListener('click',e=>{if(e.target.closest('a[href^="#museo-"]')&&!$('inicio').hidden){yHome=scrollY}},true);
+
+$('tipo').innerHTML='<option value="">Todos los tipos</option>'+Object.keys(T).map(k=>`<option value="${k}">${T[k].c}</option>`).join('');
+const num=p=>M.filter(m=>m.paises.includes(p)).length;
+$('pais').innerHTML='<option value="">Todos los países</option><optgroup label="21 países hispanohablantes">'+HISP.map(p=>`<option value="${p}">${p} (${num(p)})</option>`).join('')+'</optgroup><optgroup label="Otro país"><option value="Estados Unidos">Estados Unidos ('+num('Estados Unidos')+')</option></optgroup>';
+$('q').oninput=e=>{S.q=e.target.value;suelta();pinta()};
+$('f').onsubmit=e=>{e.preventDefault();S.q=$('q').value;pinta();$('q').blur();$('lista').scrollIntoView({block:'start'})};
+$('prueba').onclick=e=>{const b=e.target.closest('button');if(b){$('q').value=S.q=b.textContent;S.tipo=S.pais='';suelta();pinta();scrollTo(0,0)}};
+$('tipo').onchange=e=>{S.tipo=e.target.value;suelta();pinta()};
+$('pais').onchange=e=>{S.pais=e.target.value;suelta();pinta()};
+$('v-m').onclick=()=>{S.vista='m';pinta()};$('v-o').onclick=()=>{S.vista='o';pinta()};
+$('limpiar').onclick=()=>{S.q='';$('q').value='';S.tipo='';S.pais='';suelta();pinta()};
+$('ficha').onclick=e=>{if(e.target.closest('[data-inicio]'))todo=true};
+$('res').onclick=e=>{if(e.target.closest('[data-todo]')){S.tipo=S.pais='';suelta();pinta()}const b=e.target.closest('[data-o]');if(b){S.orden=b.dataset.o;pinta()}};
+ruta();
+}</script>
+</body>
+</html>
